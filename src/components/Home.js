@@ -1,35 +1,15 @@
 import React from 'react';
 
 const Home = ({ onLogout }) => {
-  const generateCSV = () => {
-    // Dummy data for CSV
-    const data = [
-      ['Name', 'Age', 'City'],
-      ['John Doe', '25', 'New York'],
-      ['Jane Smith', '30', 'London'],
-      ['Bob Johnson', '35', 'Tokyo'],
-      ['Alice Brown', '28', 'Paris'],
-      ['Charlie Wilson', '32', 'Sydney']
-    ];
-
-    // Convert data to CSV string
-    const csvContent = data.map(row => 
-      row.map(field => `"${field}"`).join(',')
-    ).join('\n');
-
-    // Create blob and download
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const downloadAccountStatement = () => {
+    // Download the XLSX file from public folder
     const link = document.createElement('a');
-    
-    if (link.download !== undefined) {
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', 'dummy_data.csv');
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
+    link.href = '/raw_bank_statement_example.xlsx';
+    link.download = 'account_statement.xlsx';
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -43,21 +23,21 @@ const Home = ({ onLogout }) => {
       
       <main className="home-main">
         <div className="csv-section">
-          <h2>Download Sample Data</h2>
-          <p>Click the button below to download a CSV file with sample data.</p>
-          <button className="download-button" onClick={generateCSV}>
-            Download CSV
+          <h2>Download Account Statement</h2>
+          <p>Click the button below to download your account statement in XLSX format.</p>
+          <button className="download-button" onClick={downloadAccountStatement}>
+            Download Account Statement
           </button>
         </div>
-        
+
         <div className="info-section">
-          <h3>CSV File Contents:</h3>
+          <h3>Account Statement File:</h3>
           <ul>
-            <li><strong>Name:</strong> Sample names (John Doe, Jane Smith, etc.)</li>
-            <li><strong>Age:</strong> Sample ages (25, 30, etc.)</li>
-            <li><strong>City:</strong> Sample cities (New York, London, etc.)</li>
+            <li><strong>Format:</strong> Microsoft Excel XLSX</li>
+            <li><strong>Source:</strong> Raw bank statement data</li>
+            <li><strong>Content:</strong> Transaction details and account information</li>
           </ul>
-          <p>The file will be downloaded as "dummy_data.csv"</p>
+          <p>The file will be downloaded as "account_statement.xlsx"</p>
         </div>
       </main>
     </div>
